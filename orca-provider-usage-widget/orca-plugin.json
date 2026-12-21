@@ -1,0 +1,54 @@
+{
+  "manifestVersion": 2,
+  "id": "provider-usage-widget",
+  "name": "Provider Usage",
+  "version": "1.0.0",
+  "description": "官方用量面板：OpenCode Go 与 Command Code 的滚动/周/月已用百分比、重置时间、剩余额度与本地目标。",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "provider-usage-widget",
+        "title": "Provider Usage",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "settings": [
+      {
+        "key": "opencodeBaseUrl",
+        "title": "OpenCode Go Base URL",
+        "description": "默认 https://opencode.ai/zen/go（会在其后拼接 /v1/usage；也可直接填写完整 usage URL）。",
+        "type": "string",
+        "default": "https://opencode.ai/zen/go"
+      },
+      {
+        "key": "commandcodeBaseUrl",
+        "title": "Command Code Base URL",
+        "description": "默认 https://api.commandcode.ai（只使用其 origin，拼接 /alpha/... 接口）。",
+        "type": "string",
+        "default": "https://api.commandcode.ai"
+      },
+      {
+        "key": "refreshSeconds",
+        "title": "自动刷新间隔（秒）",
+        "description": "面板可见时的自动刷新间隔，范围 15–3600 秒。",
+        "type": "integer",
+        "default": 60,
+        "minimum": 15,
+        "maximum": 3600
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "secrets:own" },
+    { "kind": "settings:own" }
+  ]
+}
